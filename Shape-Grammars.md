@@ -1,6 +1,6 @@
-[Shape grammars](https://en.wikipedia.org/wiki/Shape_grammar) are a method of procedural generation that Oblige 7.x relies on to create its new rooms. Shape grammars offers a balance between entirely computer-generated architecture and human design by allowing a user to input set of rules and products for which the procedural generation is restricted to, creating a balance of patterns that is still seemingly human-created.
+[Shape grammars](https://en.wikipedia.org/wiki/Shape_grammar) are a method of procedural generation that Obsidian relies on to create its new rooms. Shape grammars offers a balance between entirely computer-generated architecture and human design by allowing a user to input set of rules and products for which the procedural generation is restricted to, creating a balance of patterns that is still seemingly human-created.
 
-# I'm Here to Mod Oblige, Not To Become a Linguistics Expert!!!
+# I'm Here to Mod Obsidian, Not To Become a Linguistics Expert!!!
 
 Imagine building something with Lego blocks. When you start from nothing, you virtually have the option of using any block at all as a basis for constructing whatever. As you continue, the amount of possible blocks you can use drastically decreases - for example, you can't place a 2x8 brick over a slope - if you do, the rest of the block will be hanging off the side. If you used the slope block as your first block, your options for what block to place are limited. If you used a brick as your first option, you can keep stacking bricks until it ends in a slope again.
 
@@ -9,11 +9,11 @@ In this sense, we defined a rule and an effect for that rule.
 2) If there are free 2x8 bricks remaining, we can stack more 2x8 bricks or place a slope block.
 3) If you place a slope block, that ends your construction.
 
-Now imagine Oblige carving out rooms in a similar manner.
+Now imagine Obsidian carving out rooms in a similar manner.
 
-# How Oblige Does It
+# How Obsidian Does It
 
-Oblige's shape rules can found in `scripts/rules.lua` for all 7.x release except for the last, 7.70, where it is instead found inside `games/<game_name>/shapes.lua`.
+Obsidian's shape rules can be found in `games/<game_name>/shapes.lua`.
 
 Each **rule** at minimum contains a probability and a structure. An example:
 ```LUA
@@ -21,7 +21,7 @@ GROW_SAMPLE_RULE =
 {
   prob = 50
   
-  structure = -- This rule essentially tells Oblige to look for an area with two bare floor spaces, and expands it 3-seeds (see Oblige glossary - a seed is a 128x128 grid section) farther.
+  structure = -- This rule essentially tells Obsidian to look for an area with two bare floor spaces, and expands it 3-seeds (see Obsidian glossary - a seed is a 128x128 grid section) farther.
   {
     "..","11"
     "..","11"
@@ -33,7 +33,7 @@ GROW_SAMPLE_RULE =
 
 The structure contains a matrix of symbols, signifying rooms and their elements seen from above. The left side of the structure is the matching pattern, the right side is the change to be made if this rule is picked.
 
-The name of this rule is also significant - Oblige identifies what sort of action to perform given the elements by checking if the name has the string "ROOT", "EXIT", "GROW", "SPROUT", and "DECORATE".
+The name of this rule is also significant - Obsidian identifies what sort of action to perform given the elements by checking if the name has the string "ROOT", "EXIT", "GROW", "SPROUT", and "DECORATE".
 
 ## Rule Patterns and Elements
 
@@ -92,17 +92,17 @@ diagonals =
 ```
 
 ## Rule Actions
-* `ROOT` - Oblige will pick a ROOT shape first out of all other shapes to start from.
-* `EXIT` - Oblige will pick an EXIT shape to terminate the map.
-* `GROW` - Oblige will use this rule to grow new shapes from a ROOT and other GROWn shapes.
-* `SPROUT` - Oblige will use this rule as a lower priority from GROW.(?)
-* `DECORATE` - Oblige will use this rule as a lower priority from SPROUT.(?)
+* `ROOT` - Obsidian will pick a ROOT shape first out of all other shapes to start from.
+* `EXIT` - Obsidian will pick an EXIT shape to terminate the map.
+* `GROW` - Obsidian will use this rule to grow new shapes from a ROOT and other GROWn shapes.
+* `SPROUT` - Obsidian will use this rule as a lower priority from GROW.(?)
+* `DECORATE` - Obsidian will use this rule as a lower priority from SPROUT.(?)
 
 Think of an artificial Christmas tree - you place the base first (ROOT), attach the stem and branches from there (GROW), attach the plastic leaves (SPROUT), attach the lights and Christmas balls (DECORATE), and add a star on top as a finish. (EXIT)
 
 # Tips and Common Errors
 ## Shape Openness
-Much like the example regarding Lego slope bricks above, it is best for shapes to have as many plain borders as possible so it has more possibilities for matching against more shape rules. Oblige can accidentally close off a room with a dead ends, forcing the map to become smaller (and therefore terminate early)
+Much like the example regarding Lego slope bricks above, it is best for shapes to have as many plain borders as possible so it has more possibilities for matching against more shape rules. Obsidian can accidentally close off a room with a dead ends, forcing the map to become smaller (and therefore terminate early)
 
 ## No Outdoor Liquid Borders
-Liquid tiles apparently cannot be used in the edge of any right-hand side of a rule unless the rule is strictly used indoors (`env = "!outdoor"`). Oblige doesn't seem to support resolving how a liquid from another room borders against an outdoor park. For a liquid tile to be used for outdoor shapes, it must be closed off from the edge by an extra non-liquid space.
+Liquid tiles apparently cannot be used in the edge of any right-hand side of a rule unless the rule is strictly used indoors (`env = "!outdoor"`). Obsidian doesn't seem to support resolving how a liquid from another room borders against an outdoor park. For a liquid tile to be used for outdoor shapes, it must be closed off from the edge by an extra non-liquid space.

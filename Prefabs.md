@@ -164,7 +164,6 @@ PREFABS.<name_of_prefab> =
 * **sink_mode** - only option is `"never"` or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Obsidian makes such as with liquids on walkable floors or just fancy trims. On ObAddon, roads in Streets Mode are considered sinks. Because of the way sinks are rendered on the CSG side, insufficiently tall fabs will often look broken when rendered over floor sinks, or reach too high into a ceiling sink.
 * **solid_ents** - `true or` `false`. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
 * **open_to_sky** - `true` or `false`. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
-### ObAddon-specific fields
 * **on_liquids** - accepts `"never"` or `"always"`. Mostly only for edge fabs, this will cause fabs not to spawn or be limited to spawning over liquid seeds.
 * **on_scenics** - accepts `"never"`. Mostly only for edge fabs, this will cause edge fabs not to spawn in scenic areas. Fake doors over a sheer cliff? That's just too fake.
 * **can_be_on_roads** - accepts `true`. Allows a decorative point fab to spawn over a road area in Streets Mode. **sink_mode** will override this functionality as Street Mode roads are considered sinks. (despite them not being 'sunken', they are simply technically rendered as sinks.)

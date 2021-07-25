@@ -14,11 +14,11 @@ A place where two rooms are connected so the player can pass between them. Conne
 
 ## CSG
 
-CSG stands for "Constructive Solid Geometry". For Obsidian it means the process of taking all the brushes which define the map (most of them are solid), and constructing the output map format from them, e.g. the Doom WAD file or the Quake BSP file.
+CSG stands for "Constructive Solid Geometry". For Obsidian it means the process of taking all the brushes which define the map (most of them are solid), and constructing the output map format from them, e.g. the Doom WAD file.
 
 ## Engine/Port
 
-When John Carmack released the DOOM source code in December of 1997, many different people hacked away on it and produced their own version of the EXE, often with greatly expanded capabilities. Examples include BOOM, EDGE, Legacy and ZDoom. The same thing happened in 1999 when he released the QUAKE source code, people made engines such as Darkplaces, FitzQuake, and ZQuake.
+When John Carmack released the DOOM source code in December of 1997, many different people hacked away on it and produced their own version of the EXE, often with greatly expanded capabilities. Examples include BOOM, EDGE, Legacy and ZDoom.
 
 Hence the term "Engine" or "Source Port" usually refer to one of these enhanced versions of the game, but it can also mean the original EXE which the game came with when you bought it. That one is called "Vanilla" since nothing extra has been added to it.
 
@@ -43,6 +43,8 @@ A "Limit Removing" engine is one which people have removed some limitations that
 However source ports like BOOM have removed this limitation (and others), so there can be as many visplanes on the screen as necessary to draw the level.
 
 Obsidian needs a Limit Removing engine because it is impossible for it to figure out when the visplane limit is going to be exceeded -- it depends greatly on the architecture of the map. The only way to keep within those limitations would be to produce very flat, boring, mostly-indoor maps with nothing much to look at.
+
+Obsidian has also added a "Vanilla DOOM" option, but this will use the bundled SLUMP map generator to create its maps, as opposed to Obsidian's map generator. SLUMP will produce maps that do not exceed the limits of the original Doom executables.
 
 ## LUA
 
@@ -98,7 +100,7 @@ A room or area which the player never visits, and is only used for decoration.
 
 In the Lua code, a seed is a square or triangular region on the 2D map used for planning the levels. For example, the areas of rooms are laid out using seeds, as well as determining where to place prefabs like pillars and teleporters. The sides of seeds are used to place walls, doors, windows, etc...
 
-The current size of a seed is 128x128 units, although prior versions used 192x192 units. Often a rectangular group of seeds is used when placing a certain mapping concept, such as a "joiner" which connects two rooms together, or an item closet.
+The current size of a seed is 128x128 units. Often a rectangular group of seeds is used when placing a certain mapping concept, such as a "joiner" which connects two rooms together, or an item closet.
 
 _(See also.... Random Seed)_
 

@@ -90,7 +90,7 @@ _(See also.... Zone)_
 
 ## Random Seed
 
-This is a number used to setup a random number generator. The same seed value produces the same sequence of random numbers, and hence the same set of maps (assuming _all_ other settings are the same). Obsidian chooses a unique seed number each time you build a set of levels, ensuring that the output wad is different than any previously built one.
+This is a number used to setup a random number generator. The same seed value produces the same sequence of random numbers, and hence the same set of maps (assuming _all_ other settings are the same). Unless specified by the user, Obsidian chooses a unique seed number each time you build a set of levels, ensuring that the output wad is different than any previously built one.
 
 ## Scenic
 

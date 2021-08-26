@@ -44,7 +44,7 @@ It is better to design a **furniture-sized prefab** that Obsidian can build a ho
 
 ## Fat shaming
 
-The size of prefabs greatly matters. Going with the above notion of designing components rather than whole structures Obsidian can use, prefabs are limited by their size as, of course, rooms receive the priority before what prefabs in them are decided and placed. **Creating overlay huge fabs means there must be enough incidental space and probability for such a huge fab to spawn in the map.** The following is an overall size guide:
+The size of prefabs greatly matters. Going with the above notion of designing components rather than whole structures Obsidian can use, prefabs are limited by their size as, of course, rooms receive the priority before what prefabs in them are decided and placed. **Creating overly huge fabs means there must be enough incidental space and probability for such a huge fab to spawn in the map.** The following is an overall size guide:
 
 * For edge prefabs. If you are just making walls, make it 16-units y, 128-units x. Special edges such as doors and windows can be longer than 128-units x. Edge prefabs can be of any height. Edge fabs taller than the room currently being rendered are disqualified from appearing in that room. If you are building door or window edge fabs, the depth becomes 32-units y, compensating for the standard thickness of walls for either side of the room.
 
@@ -80,7 +80,7 @@ There are special additional sizes but only for Urban Streets mode, due to how O
 
 Because joiners are fabs that partially reach through either side of the room, you may also need to add an extra total depth of 32 units such that the joiner will properly align against the walls on either side.
 
-> Hands down one of the best fabs in all of ObAddon, this key-containing toilet fab exactly fits a 2x3 seed closet. If it were smaller, such as having a 2x2 size, it would have the opportunity to occupy more footprint sizes as Obsidian allows generating smaller seed fabs into larger spaces and fitting/stretching them afterwards. The fab itself actually can extend further back up the y-axis by at least 16 units because of the wall thickness the fab extrudes from.
+> Hands down one of the best fabs in all of Obsidian, this key-containing toilet fab exactly fits a 2x3 seed closet. If it were smaller, such as having a 2x2 size, it would have the opportunity to occupy more footprint sizes as Obsidian allows generating smaller seed fabs into larger spaces and fitting/stretching them afterwards. The fab itself actually can extend further back up the y-axis by at least 16 units because of the wall thickness the fab extrudes from.
 
 ![](https://i.imgur.com/7178XLq.png)
 

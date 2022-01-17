@@ -21,8 +21,10 @@ GROW_SAMPLE_RULE =
 {
   prob = 50
   
-  structure = -- This rule essentially tells Obsidian to look for an area with two bare floor spaces, and expands it 3-seeds (see Obsidian glossary - a seed is a 128x128 grid section) farther.
-  {
+[[This rule essentially tells Obsidian to look for an area
+with two bare floor spaces, and expands it 3-seeds 
+(see Obsidian glossary - a seed is a 128x128 grid section) farther.]] 
+  structure = {
     "..","11"
     "..","11"
     "..","11"

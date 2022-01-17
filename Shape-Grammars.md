@@ -100,7 +100,7 @@ diagonals =
 * `SMOOTHER` - These rules are used as a final pass touch. From Oblige 7.7, they are used to bevel corners into diagonals (smoothing them out) for outdoors.
 * `EXIT` - Exists, but not actually used.
 
-# New rule passes added from ObAddon:
+## New rule passes added from ObAddon:
 * `STREETS` - These are rules intended for Streets Mode and are used to layout the actual street areas. This occurs entirely in place of the GROW pass.
 * `SIDEWALK` - These are rules intended for Streets Mode and are used to generate extra areas around the initial streets to carve up more space outside of the road itself. `SPROUT` and `DECORATE` occur after this step in Streets Mode.
 * `SQUARE_OUT` - These rules are used to mutate a room's shape by morphing certain areas into wider, more square-ish space.

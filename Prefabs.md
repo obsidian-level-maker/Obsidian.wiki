@@ -129,10 +129,10 @@ PREFABS.<name_of_prefab> =
 ## Fields
 ### File System
 * **file** - this field simply specifies which WAD is to be loaded. e.g. `file = "decor/box.wad"`
-* **map** - specifies which map to use for this template.
+* **map** - specifies which map from the referenced WAD to use for this template.
 ### Probability/Picking
-* **prob** - the probability for this object to be spawned.
-* **rank** - gives a special priority for this object to be spawned. A larger number means this fab will always be picked over the lower-ranked.
+* **prob** - the probability for this object to be spawned. A larger number means the fab is more likely to be picked than the other.
+* **rank** - gives a special priority for this object to be spawned. A larger number means this fab will always be picked over the lower-ranked. A ranked fab will always be picked over a rankless fab as well. In conjunction with other fields based on Placement, it's possible to control the picking behavior for fabs.
 ### Placement
 * **where** - specifies what kind of prefab this is and where it is to be placed. Options are stated as per above as follows:`"edge"`, `"diagonal"`, `"seed"`, `"point"` 
 * **group** - this is a field that accepts a string. All prefabs that share the same string on this field will always be used with each other in a single room. (ex: low_gap) If this field is to be used, the group will only be recognized if it's also defined in the game's theme.lua.

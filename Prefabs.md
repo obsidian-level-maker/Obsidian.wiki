@@ -127,10 +127,13 @@ PREFABS.<name_of_prefab> =
 ```
 
 ## Fields
+### File System
 * **file** - this field simply specifies which WAD is to be loaded. e.g. `file = "decor/box.wad"`
 * **map** - specifies which map to use for this template.
+### Probability/Picking
 * **prob** - the probability for this object to be spawned.
 * **rank** - gives a special priority for this object to be spawned. For example, a fab with `rank=1` but `prob=1` is prioritized for spawning over a prefab with a lower rank, or without a rank that has a higher prob value.
+### Placement
 * **where** - specifies what kind of prefab this is and where it is to be placed. Options are stated as per above as follows:`"edge"`, `"diagonal"`, `"seed"`, `"point"` 
 * **group** - this is a field that accepts a string. All prefabs that share the same string on this field will always be used with each other in a single room. (ex: low_gap) If this field is to be used, the group will only be recognized if it's also defined in the game's theme.lua.
 * **kind* - this is used to further specify what sort of prefab this is. Obsidian actually uses the folder a prefab it's in to identify its kind with this likely overwriting it if declared. (ex: `"light"` for light fixtures, `"arch"` for edge openings if the theme has `archy_archs` set to true in the themes tables)
@@ -139,20 +142,18 @@ PREFABS.<name_of_prefab> =
 * **theme** - specifies what theme this prefab can be used in. The themes are `"tech"`, `"urban"`, `"hell"`. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes. For Doom 1-ish games `"deimos"` and `"flesh"` are available. For ObAddon specifically, `"tech"` and `"hell"` are treated as Deimos theme-compatible fabs. `"urban"` and `"hell"` fabs are treated as The Flesh theme-compatible fabs.
 * **game** - specifies the game this prefab can spawn in such as `"doom1"`, `"ultdoom"`, `"doom2"`, etc. `"doom1"` and `"ultdoom"` fabs are considered compatible with `"tnt"`, and `"plutonia"`.
 * **engine** - specifies what sourceport this prefab can spawn in i.e. `"zdoom"`, `"boom"`, and so on. Not declaring this means this prefab spawns for all sourceports. (you may want to prevent ZDoom slope prefabs from being used in non-ZDoom ports for example) Obsidian currently only supports `"limit"` (for any standard limit-removing engine), `"boom"` for Boom, `"zdoom"` and `"gzdoom"` for ZDoom and GZDoom respectively.
+* **shape** - **required for seed prefabs** - specifies the implied layout shape of this prefab based on Obsidian's shape grammars. Known options are:
+  * **I** - used for straight joiners.
+  * **L** - used for L-bend joiners.
+  * **U** - used for terminating pieces. (closets, wall cages, wall secrets) Does not actually seem necessary.
+### Fitting
 * **long** - mostly for edge fabs, specifies how long the fab is in raw Doom map units. This is largely unused because **seed_w** is considered a better measure.
 * **deep** - specifies the extra depth of this prefab in front of it. (the extra y-axis length, such as on seed prefabs where it must occupy the seed space + the walls opening on either side)
 * **over** - specifies extra depth of this fab behind it. (same tidbit as above, thus must joiners will have something like `deep=16` and `over=16` to ensure that the joiner fab meets up precisely with the walls of either room)
 * **seed_w** - **required for seed prefabs and edge prefabs that occupy more than 1 seed** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Obsidian terms) this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Obsidian will use the x_fit field to determine how to stretch this prefab in that space.
 * **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y_fit field influences how the prefab is stretched across the specified amount of seeds.
-* **shape** - **required for seed prefabs** - specifies the implied layout shape of this prefab based on Obsidian's shape grammars. Known options are:
-  * **I** - used for straight joiners.
-  * **L** - used for L-bend joiners.
-  * **U** - used for terminating pieces. (closets, wall cages, wall secrets) Does not actually seem necessary.
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
-* **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
-* **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are `"k_red"`, `"k_blue"`, `"k_yellow"`, `"k_ALL"`, `"sw_metal"`, `"barred"`. k_ALL means this door only opens when all three level keys/skulls are in your inventory. Barred means this door is to be locked by a switch in the same room while sw_metal is to be locked by a switch elsewhere.
-* **door_action** 
 * **bound_z1** - the lower bound (in z-axis) of this object's bounding box.
 * **bound_z2** - the upper bound (in z-axis) of this object's bounding box. 
 * **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
@@ -161,6 +162,11 @@ PREFABS.<name_of_prefab> =
   * **bottom** - for the z_fit option only, your prefab is placed at the ceiling with the bottom-most vertices pulled down to the floor.
   * **frame** - your prefab is placed at the dead center. Think center-aligning text. The bounds of your prefab are then pulled to meet the floors/ceilings and so on. Think, uhh, Hellraiser.
   * **{ r1,r2, ... }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. `{ 48,56 }`. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it. You can have define multiple ranges within the grouping. For example `{ 24,32 , 64,72 }` means the stretching happens between those pairs i.e. useful if you have a double door fab and want the doors themselves to stretch, but not the pillars in between and so on.
+### Entities
+* **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
+* **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are `"k_red"`, `"k_blue"`, `"k_yellow"`, `"k_ALL"`, `"sw_metal"`, `"barred"`. k_ALL means this door only opens when all three level keys/skulls are in your inventory. Barred means this door is to be locked by a switch in the same room while sw_metal is to be locked by a switch elsewhere.
+### Other Filters
+* **door_action** 
 * **sink_mode** - only option is `"never"` or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Obsidian makes such as with liquids on walkable floors or just fancy trims. On ObAddon, roads in Streets Mode are considered sinks. Because of the way sinks are rendered on the CSG side, insufficiently tall fabs will often look broken when rendered over floor sinks, or reach too high into a ceiling sink.
 * **solid_ents** - `true or` `false`. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
 * **open_to_sky** - `true` or `false`. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
@@ -232,10 +238,6 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 
 * **8166** - spot for an item to pickup. Can be influenced with **item_kind** field to limit what item this should be.
 
-## Reserved Linedef Specials for Obsidian
-
-* **888** - this linedef will be used as a switch for quest generation in Obsidian e.g. this switch can open some other switched door in the level.
-
 ### Caged Monsters
 
 * **8122** - spot for a cage monster with a radius of 20 or less(Imps, Zombies, Revenants, Lost Souls, Archviles)
@@ -252,6 +254,10 @@ Note: Bigger spots can be used by one or several smaller monsters than defined s
 * **8134**
 * **8136**
 * **8138**
+
+## Reserved Linedef Specials for Obsidian
+
+* **888** - this linedef will be used as a switch for quest generation in Obsidian e.g. this switch can open some other switched door in the level.
 
 # Common Issues
 

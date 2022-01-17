@@ -100,7 +100,7 @@ diagonals =
 * `DECORATE` - Obsidian will use after SPROUT. Decorate rules are usually reserved for the creation of closets. Closets are relatively large multi-seed rectangles reserved for seed prefabs such as start and exit closets, pictures, wall cages, and so on.
 * `FILLER` - These rules are reserved for parks or caves. They are simply large generic shapes intended to create and connect spaces for the parks and caves code which run independently from Shape Grammar style generation after the `GROW` pass.
 * `SMOOTHER` - These rules are used as a final pass touch. From Oblige 7.7, they are used to bevel corners into diagonals (smoothing them out) for outdoors.
-* `EXIT` - Exists, but not actually used.
+* `EXIT` - Exists, but not actually used. Exit prefabs are instead placed on closet spaces created by the `DECORATE` pass. Likely intended from Oblige 7.7 to generate a map backwards from the exit in order to prioritize the creation a large space for boss fights.
 
 Think of an artificial Christmas tree - you place the base first (ROOT), attach the stem and branches from there (GROW), attach the plastic leaves (SPROUT), attach the lights and Christmas balls (DECORATE), and add a star on top as a finish. (EXIT)
 

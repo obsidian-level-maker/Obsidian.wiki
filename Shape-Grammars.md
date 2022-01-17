@@ -91,12 +91,19 @@ diagonals =
 }
 ```
 
-## Rule Actions
-* `ROOT` - Obsidian will pick a ROOT shape first out of all other shapes to start from.
-* `EXIT` - Obsidian will pick an EXIT shape to terminate the map.
-* `GROW` - Obsidian will use this rule to grow new shapes from a ROOT and other GROWn shapes.
-* `SPROUT` - Obsidian will use this rule as a lower priority from GROW.(?)
-* `DECORATE` - Obsidian will use this rule as a lower priority from SPROUT.(?)
+## Rule Passes
+* `ROOT` - Obsidian will pick a ROOT shape first to spawn a "trunk". A trunk is the start of a fully connected series of rooms.
+* `GROW` - Obsidian will use this rule to grow new shapes from a ROOT and other GROWn shapes to mutate from a room's space further. GROW rules will operate over each other to build a room until it has reached its target size.
+* `SPROUT` - Obsidian will use after GROW. Sprout rules are usually reserved for the creation of joiners, allowing a room to escape into a new room and reserving the space beyond for said room's eventual growth.
+* `DECORATE` - Obsidian will use after SPROUT. Decorate rules are usually reserved for the creation of closets. Closets are relatively large multi-seed rectangles reserved for seed prefabs such as start and exit closets, pictures, wall cages, and so on.
+* `FILLER` - These rules are reserved for parks or caves. They are simply large generic shapes intended to create and connect spaces for the parks and caves code which run independently from Shape Grammar style generation after the `GROW` pass.
+* `SMOOTHER` - These rules are used as a final pass touch. From Oblige 7.7, they are used to bevel corners into diagonals (smoothing them out) for outdoors.
+* `EXIT` - Exists, but not actually used.
+
+# New rule passes added from ObAddon:
+* `STREETS` - These are rules intended for Streets Mode and are used to layout the actual street areas. This occurs entirely in place of the GROW pass.
+* `SIDEWALK` - These are rules intended for Streets Mode and are used to generate extra areas around the initial streets to carve up more space outside of the road itself. `SPROUT` and `DECORATE` occur after this step in Streets Mode.
+* `SQUARE_OUT` - These rules are used to mutate a room's shape by morphing certain areas into wider, more square-ish space.
 
 Think of an artificial Christmas tree - you place the base first (ROOT), attach the stem and branches from there (GROW), attach the plastic leaves (SPROUT), attach the lights and Christmas balls (DECORATE), and add a star on top as a finish. (EXIT)
 

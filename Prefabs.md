@@ -132,7 +132,7 @@ PREFABS.<name_of_prefab> =
 * **map** - specifies which map to use for this template.
 ### Probability/Picking
 * **prob** - the probability for this object to be spawned.
-* **rank** - gives a special priority for this object to be spawned. For example, a fab with `rank=1` but `prob=1` is prioritized for spawning over a prefab with a lower rank, or without a rank that has a higher prob value.
+* **rank** - gives a special priority for this object to be spawned. A larger number means this fab will always be picked over the lower-ranked.
 ### Placement
 * **where** - specifies what kind of prefab this is and where it is to be placed. Options are stated as per above as follows:`"edge"`, `"diagonal"`, `"seed"`, `"point"` 
 * **group** - this is a field that accepts a string. All prefabs that share the same string on this field will always be used with each other in a single room. (ex: low_gap) If this field is to be used, the group will only be recognized if it's also defined in the game's theme.lua.
@@ -161,6 +161,7 @@ PREFABS.<name_of_prefab> =
   * **top** - for the z_fit option only, this means your prefab is placed from the floor and then the topmost vertices of your prefab will be pulled to the ceiling.
   * **bottom** - for the z_fit option only, your prefab is placed at the ceiling with the bottom-most vertices pulled down to the floor.
   * **frame** - your prefab is placed at the dead center. Think center-aligning text. The bounds of your prefab are then pulled to meet the floors/ceilings and so on. Think, uhh, Hellraiser.
+It is possible to define no [axis]_fit, forcing Obsidian to allow the fab only in the same exact spaces.
   * **{ r1,r2, ... }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. `{ 48,56 }`. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it. You can have define multiple ranges within the grouping. For example `{ 24,32 , 64,72 }` means the stretching happens between those pairs i.e. useful if you have a double door fab and want the doors themselves to stretch, but not the pillars in between and so on.
 ### Entities
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.

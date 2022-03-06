@@ -163,6 +163,7 @@ PREFABS.<name_of_prefab> =
   * **frame** - your prefab is placed at the dead center. Think center-aligning text. The bounds of your prefab are then pulled to meet the floors/ceilings and so on. Think, uhh, Hellraiser.
 It is possible to define no [axis]_fit, forcing Obsidian to allow the fab only in the same exact spaces.
   * **{ r1,r2, ... }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. `{ 48,56 }`. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it. You can have define multiple ranges within the grouping. For example `{ 24,32 , 64,72 }` means the stretching happens between those pairs i.e. useful if you have a double door fab and want the doors themselves to stretch, but not the pillars in between and so on.
+* **delta** - this along with sector special 997 allow Obsidian to generates sectors under floor height 0. Otherwise the generator ignore everything under 0 floor height when building a prefab.
 ### Entities
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
 * **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are `"k_red"`, `"k_blue"`, `"k_yellow"`, `"k_ALL"`, `"sw_metal"`, `"barred"`. k_ALL means this door only opens when all three level keys/skulls are in your inventory. Barred means this door is to be locked by a switch in the same room while sw_metal is to be locked by a switch elsewhere.
@@ -171,7 +172,7 @@ It is possible to define no [axis]_fit, forcing Obsidian to allow the fab only i
 * **sink_mode** - only option is `"never"` or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Obsidian makes such as with liquids on walkable floors or just fancy trims. On ObAddon, roads in Streets Mode are considered sinks. Because of the way sinks are rendered on the CSG side, insufficiently tall fabs will often look broken when rendered over floor sinks, or reach too high into a ceiling sink.
 * **solid_ents** - `true or` `false`. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
 * **open_to_sky** - `true` or `false`. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
-* **on_liquids** - accepts `"never"` or `"always"`. Mostly only for edge fabs, this will cause fabs not to spawn or be limited to spawning over liquid seeds.
+* **on_liquids** - accepts `"never"` or `"only"`. Mostly only for edge fabs, this will cause fabs not to spawn or be limited to spawning over liquid seeds.
 * **on_scenics** - accepts `"never"`. Mostly only for edge fabs, this will cause edge fabs not to spawn in scenic areas. Fake doors over a sheer cliff? That's just too fake.
 * **can_be_on_roads** - accepts `true`. Allows a decorative point fab to spawn over a road area in Streets Mode. **sink_mode** will override this functionality as Street Mode roads are considered sinks. (despite them not being 'sunken', they are simply technically rendered as sinks.)
 * **replaces** - accepts the name of another prefab. When Epic Textures module is on, this fab replaces the fab in the field based on the behavior defined in the **replace_mode** field. If the **replace_mode** field is not defined, it is assumed to be a `hard` replacement.
@@ -229,15 +230,16 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 
 ## Reserved Sector Specials for Obsidian
 
-* **992** - WADFAB_REACHABLE - *no idea what this does*
+* **992** - WADFAB_REACHABLE - this force Obsidian to generate enclosed or closed sectors.
 * **995** - this marks this sector as a MOVER (lift), and forces bottoms of sidedefs to be unpegged.
 * **996** - this marks this sector as a DOOR, and forces the tops of sidedefs to be unpegged.
-* **997** - WADFAB_DELTA_12 - *no idea what this does*
+* **997** - WADFAB_DELTA - this combined with delta = X, in the prefab's lua will allow obsidian to lower sectors by the defined number under floor height 0 (otherwise sectors under height of 0 simply get booted back up to 0 and cleaned up).
 * **987** - WADFAB_LIGHT_BRUSH - even if this sector is marked _NOTHING on the floor and ceiling, Obsidian will adopt the sector's brightness setting
 
 ## Reserved Thing ID's for Obsidian
 
-* **8166** - spot for an item to pickup. Can be influenced with **item_kind** field to limit what item this should be.
+* **8166** - spot for a big item to pickup (Weapon, Key, Armor, Power-up). Can be influenced with **item_kind** field to limit what item this should be.
+* **8151** - spot for small pickups like armor and health bonus or small ammo drops.
 
 ### Caged Monsters
 
@@ -268,10 +270,16 @@ Obsidian ignores wall texture pegging set in the WAD. For specific cases such as
 ## Thicc Edges
 Edge prefabs deeper (longer in y-axis) than 16-units will NOT actually sink into walls, but press out against them. If you want a wall that occupies space behind it, you may want to create a U-shaped seed prefab instead. Beware that if you are also intending to make thicker walls, these walls will eventually interrupt other level geometry such as stairs - make them thick enough, you might as well prevent the player from passing through this area.
 
+## Same Height Floors
+Floor of the same height and texture will automatically get cleaned by the generator. to force them to generate still the designer need to add sector tags to the pieces the generator must keep
+
 ## Vertex Density
 Obsidian's CSG seems to explode violently if verts are in coordinates smaller than 4x4 grid spaces. Beware! 4x4 grid space is the smallest safest you can work with. 
 
-Multiples notes from Demiosis discoveries concerning CSG Issues: EVEN when working on a 4x4 grid and placing the lines points properly on it, CSG errors can still happen, its really the combination of the grid AND proper line length, if you do not have both it will most likely generate CSG errors. To alleviate this one can cut his fabs into multiples pieces reducing the chances CSG act up! Finally, angles smaller than 45 degree do not sit well with the generator and tend to mess things up.
+Multiples notes from Demiosis discoveries concerning CSG Issues: EVEN when working on a 4x4 grid and placing the lines points properly on it, CSG errors can still happen, its really the combination of the grid AND proper line length, if you do not have both it will most likely generate CSG errors. To alleviate this one can cut his fabs into multiples pieces reducing the chances CSG act up! (Do not worry about the extra lines, they will get automatically cleaned up by the generator if the floor height and textures are the same.) Finally, angles smaller than 45 degree do not sit well with the generator and tend to mess things up.
+
+## Line Loop Not Convex but everything else seem's fine?
+Transfer the fab to a new wad file in GZDoom Builder. I personally never encounter any problem with this issue compared to peoples who worked in Slade. 
 
 ## Error Reporting
 Obsidian will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. More detailed error reporting can be enabled from the File->Options menu.
@@ -282,5 +290,6 @@ Reported official maximum size a fab can be and still generate reliably.
 Point fabs:
 
 * Decor : 256 x 256
+* Cave point Decor : 96 x 96
 * Switch: 96 x 96
 * Teleporter: 104 x 104

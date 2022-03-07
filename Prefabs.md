@@ -168,7 +168,6 @@ It is possible to define no [axis]_fit, forcing Obsidian to allow the fab only i
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
 * **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are `"k_red"`, `"k_blue"`, `"k_yellow"`, `"k_ALL"`, `"sw_metal"`, `"barred"`. k_ALL means this door only opens when all three level keys/skulls are in your inventory. Barred means this door is to be locked by a switch in the same room while sw_metal is to be locked by a switch elsewhere.
 ### Other Filters
-* **native_hexen** - This should only be set to true if needed. Specifies that this is a Hexen-formatted prefab, and not one converted from Doom format. Without this, Hexen thing TIDs and action specials will not be preserved.
 * **door_action** 
 * **sink_mode** - only option is `"never"` or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Obsidian makes such as with liquids on walkable floors or just fancy trims. On ObAddon, roads in Streets Mode are considered sinks. Because of the way sinks are rendered on the CSG side, insufficiently tall fabs will often look broken when rendered over floor sinks, or reach too high into a ceiling sink.
 * **solid_ents** - `true or` `false`. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
@@ -183,6 +182,7 @@ It is possible to define no [axis]_fit, forcing Obsidian to allow the fab only i
 
 ## Special Fields
 
+* **native_hexen** - This should only be set to true if needed. Specifies that this is a Hexen-formatted prefab, and not one converted from Doom format. Without this, Hexen thing TIDs and action specials will not be preserved.
 * **tex_[wall texture]** - this allows you to change a wall texture on your prefab. e.g. tex_BIGDOOR1 = "BIGDOOR5" means any wall with BIGDOOR1 will be changed to BIGDOOR5.
 * **flat_[flat texture]** - this allows you to change a floor texture on your prefab. e.g. flat_CRATTOP = "FLOOR4_8" means any floor/ceiling textured with CRATTOP will be changed to FLOOR4_8.
 * **sector_[special_id]** - allows you to change the sector special of all sectors with this existing special.

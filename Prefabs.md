@@ -52,7 +52,7 @@ The size of prefabs greatly matters. Going with the above notion of designing co
 
 * For seed prefabs. Seed prefabs are placed on especially marked spots of a map, particularly closets and joiners. Closets can contain item closets, monster cages, start closets, exit closets, or sometimes simply just have a decorative seed fab in place. Joiners are prefabs that connect one room to the other.
 
-As of the current shape rules, **the following are the current available sizes for closet fabs** (as per the current ObAddon shape rules and in seeds [a seed being a single 128x128 unit grid space])
+As of the current shape rules, **the following are the current available sizes for closet fabs** (as per the current Obsidian shape rules and in seeds [a seed being a single 128x128 unit grid space])
 
 `1x1`
 
@@ -86,7 +86,7 @@ Because joiners are fabs that partially reach through either side of the room, y
 
 ## Monkey see, monkey do
 
-The best way to create easily usable fabs for Obsidian is to follow what already exists. By extracting the ObAddon package, you can explore how existing fabs are built in the `games/doom/fabs` directory. It is better to decide what fab to do based on how you want it to appear in the map, before simply just building a fab at random.
+The best way to create easily usable fabs for Obsidian is to follow what already exists. You can explore how existing fabs are built in the `games/doom/fabs` directory. It is better to decide what fab to do based on how you want it to appear in the map, before simply just building a fab at random.
 
 # What's in Your WAD
 
@@ -139,7 +139,7 @@ PREFABS.<name_of_prefab> =
 * **kind** - this is used to further specify what sort of prefab this is. Obsidian actually uses the folder a prefab it's in to identify its kind with this likely overwriting it if declared. (ex: `"light"` for light fixtures, `"arch"` for edge openings if the theme has `archy_archs` set to true in the themes tables)
 * **env** - specifies the kind of room this prefab should be in. Options are `"cave"`, `"park"`, `"outdoor"`, and `"building"` with 'building' meaning interior. You can append a ! as a not-operator e.g. `"!cave"` means not in `"caves`". Not declaring this field or declaring `env="any"` means having the prefab spawn in any type of environment.
 * **neighbor** - **used for seed prefabs with adjoining rooms** - accepts the same options as `env`, limiting the acceptable adjoining room type.
-* **theme** - specifies what theme this prefab can be used in. The themes are `"tech"`, `"urban"`, `"hell"`. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes. For Doom 1-ish games `"deimos"` and `"flesh"` are available. For ObAddon specifically, `"tech"` and `"hell"` are treated as Deimos theme-compatible fabs. `"urban"` and `"hell"` fabs are treated as The Flesh theme-compatible fabs.
+* **theme** - specifies what theme this prefab can be used in. The themes are `"tech"`, `"urban"`, `"hell"`. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes. For Doom 1-ish games `"deimos"` and `"flesh"` are available. `"Tech"` and `"hell"` are treated as Deimos theme-compatible fabs. `"urban"` and `"hell"` fabs are treated as The Flesh theme-compatible fabs.
 * **game** - specifies the game this prefab can spawn in such as `"doom1"`, `"ultdoom"`, `"doom2"`, etc. `"doom1"` and `"ultdoom"` fabs are considered compatible with `"tnt"`, and `"plutonia"`.
 * **engine** - specifies what sourceport this prefab can spawn in i.e. `"zdoom"`, `"boom"`, and so on. Not declaring this means this prefab spawns for all sourceports. (you may want to prevent ZDoom slope prefabs from being used in non-ZDoom ports for example) Obsidian currently only supports `"limit"` (for any standard limit-removing engine), `"boom"` for Boom-compatible engines, `"zdoom"` for ZDoom-family engines, `"edge"` for EDGE-Classic, and `"eternity"` for Eternity Engine.
 * **shape** - **required for seed prefabs** - specifies the implied layout shape of this prefab based on Obsidian's shape grammars. Known options are:
@@ -169,7 +169,7 @@ It is possible to define no [axis]_fit, forcing Obsidian to allow the fab only i
 * **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are `"k_red"`, `"k_blue"`, `"k_yellow"`, `"k_ALL"`, `"sw_metal"`, `"barred"`. k_ALL means this door only opens when all three level keys/skulls are in your inventory. Barred means this door is to be locked by a switch in the same room while sw_metal is to be locked by a switch elsewhere.
 ### Other Filters
 * **door_action** 
-* **sink_mode** - only option is `"never"` or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Obsidian makes such as with liquids on walkable floors or just fancy trims. On ObAddon, roads in Streets Mode are considered sinks. Because of the way sinks are rendered on the CSG side, insufficiently tall fabs will often look broken when rendered over floor sinks, or reach too high into a ceiling sink.
+* **sink_mode** - only option is `"never"` or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Obsidian makes such as with liquids on walkable floors or just fancy trims. Roads in Streets Mode are considered sinks. Because of the way sinks are rendered on the CSG side, insufficiently tall fabs will often look broken when rendered over floor sinks, or reach too high into a ceiling sink.
 * **solid_ents** - `true or` `false`. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
 * **open_to_sky** - `true` or `false`. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
 * **on_liquids** - accepts `"never"` or `"only"`. For wall fabs only, this will cause fabs not to spawn or be limited to spawning over liquid seeds.
@@ -178,7 +178,7 @@ It is possible to define no [axis]_fit, forcing Obsidian to allow the fab only i
 * **replaces** - accepts the name of another prefab. When Epic Textures module is on, this fab replaces the fab in the field based on the behavior defined in the **replace_mode** field. If the **replace_mode** field is not defined, it is assumed to be a `hard` replacement.
 * **replace_mode** - accepts `"hard"` or `"soft"`. Hard replacement causes the fab to be replaced to be completely removed along with its templates. Soft replacement simply causes the fab to be replaced have a probability of zero. Soft replacement is preferred most of the time.
 * **need_solid_back** - accepts `true`. For edge fabs only, this ensures that the seed behind this edge is completely solid, a necessity for things like fake doors and windows.
-* **sound** - specifies the type of ambient sound to be played for the fab, as defined in [ZDoom Ambient Sound Definitions](https://github.com/dashodanger/Obsidian/blob/obsidian/modules/zdoom_sounds.lua) (e.g. sound = `"Water_Streaming"`). This must be accompanied by one or more sound things (each of type #8185) placed in corresponding MAP(s) of the WAD file. Note that there is currently only one type of ambient sound that can be specified for each fab. In order to actually hear the sounds from the ambient sound things placed in an ObAddon-generated map, the [ZDoom: Ambient Sounds](https://github.com/dashodanger/Obsidian/blob/obsidian/modules/zdoom_frozsoul_sound.lua) option must be enabled from the ObAddon GUI, and an ambient sounds pack (e.g. PK3 file) containing the corresponding sound files (example [here](https://github.com/Frozsoul2019/ObAddon-Ambient-Sounds-Pack)) must be added to your Doom launcher.
+* **sound** - specifies the type of ambient sound to be played for the fab, as defined in [ZDoom Ambient Sound Definitions](https://github.com/dashodanger/Obsidian/blob/obsidian/modules/zdoom_sounds.lua) (e.g. sound = `"Water_Streaming"`). This must be accompanied by one or more sound things (each of type #8185) placed in corresponding MAP(s) of the WAD file. Note that there is currently only one type of ambient sound that can be specified for each fab. In order to actually hear the sounds from the ambient sound things placed in an Obsidian-generated map, the [ZDoom: Ambient Sounds](https://github.com/dashodanger/Obsidian/blob/obsidian/modules/zdoom_frozsoul_sound.lua) option must be enabled from the GUI, and an ambient sounds pack (e.g. PK3 file) containing the corresponding sound files (example [here](https://github.com/Frozsoul2019/ObAddon-Ambient-Sounds-Pack)) must be added to your Doom launcher.
 
 ## Special Fields
 

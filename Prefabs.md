@@ -242,22 +242,42 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 * **8166** - spot for a big item to pickup (Weapon, Key, Armor, Power-up). Can be influenced with **item_kind** field to limit what item this should be.
 * **8151** - spot for small pickups like armor and health bonus or small ammo drops.
 
+### Regular Monsters
+
+* **8102** - spot for a monster with a radius of 20 or less(Imps, Zombies, Revenants, Lost Souls, Archviles)
+* **8103** - same as above, but for monsters below a maximum radius of 32 or less(Pinkies, Cacodemons, Hell Knights, Barons, Pain Elementals)
+* **8104** - same as above, but for monsters below a maximum radius of 48 or less(Mancubi, Cyberdemons)
+* **8106** - same as above, but for monsters below a maximum radius of 64 or less(Arachnotrons)
+* **8108** - same as above, but for monsters below a maximum radius of 128 or less (Masterminds)
+
+For Hexen-formatted fabs using the native_hexen paramters, these numbers will be 8105-8109 instead to prevent
+conflicting with existing Thing numbers
+
+### Flying Monsters
+
+* **8112** - same template pattern as regular monsters, but capable of flight
+* **8113**
+* **8114**
+* **8116**
+* **8118**
+
 ### Caged Monsters
 
-* **8122** - spot for a cage monster with a radius of 20 or less(Imps, Zombies, Revenants, Lost Souls, Archviles)
-* **8123** - same as above, but for monsters below a maximum radius of 32 or less(Pinkies, Cacodemons, Hell Knights, Barons, Pain Elementals)
-* **8124** - same as above, but for monsters below a maximum radius of 48 or less(Mancubi, Cyberdemons)
-* **8126** - same as above, but for monsters below a maximum radius of 64 or less(Arachnotrons)
-* **8128** - same as above, but for monsters below a maximum radius of 128 or less (Masterminds)
-Note: Bigger spots can be used by one or several smaller monsters than defined size but their position is going to be randomized within the spot
+* **8122** - same template pattern as regular monsters, but spawn in cages and have projectile/missile attacks
+* **8123**
+* **8124**
+* **8126**
+* **8128**
 
 ### Closet/Trap Monsters
 
-* **8132** - same template pattern as caged monsters above
+* **8132** - same template pattern as regular monsters, but spawn in monster closets or traps
 * **8133**
 * **8134**
 * **8136**
 * **8138**
+
+Note: Bigger spots can be used by one or several smaller monsters than defined size but their position is going to be randomized within the spot
 
 ## Reserved Linedef Specials for Obsidian
 

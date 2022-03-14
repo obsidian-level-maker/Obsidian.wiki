@@ -250,8 +250,8 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 * **8106** - same as above, but for monsters below a maximum radius of 64 or less(Arachnotrons)
 * **8108** - same as above, but for monsters below a maximum radius of 128 or less (Masterminds)
 
-For Hexen-formatted fabs using the native_hexen paramters, these numbers will be 8105-8109 instead to prevent
-conflicting with existing Thing numbers
+For Hexen-formatted fabs using the native_hexen paramter, these numbers will be 8105-8109 instead to prevent
+conflicting with existing Thing numbers!
 
 ### Flying Monsters
 

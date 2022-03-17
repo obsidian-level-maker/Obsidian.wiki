@@ -252,6 +252,7 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 
 For Hexen-formatted fabs using the native_hexen paramter, these numbers will be 8105-8109 instead to prevent
 conflicting with existing Thing numbers!
+Note: 8102 spots that generate revenants may have their ranged attacks nullified because of the weird height of the monster combined with low ceilings.
 
 ### Flying Monsters
 

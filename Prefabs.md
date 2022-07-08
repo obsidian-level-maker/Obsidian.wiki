@@ -298,9 +298,9 @@ Floor of the same height and texture will automatically get cleaned by the gener
 ## Vertex Density
 Obsidian's CSG seems to explode violently if verts are in coordinates smaller than 4x4 grid spaces. Beware! 4x4 grid space is the smallest safest you can work with. 
 
-Multiples notes from Demiosis discoveries concerning CSG Issues: EVEN when working on a 4x4 grid and placing the lines points properly on it, CSG errors can still happen, its really the combination of the grid AND proper line length, if you do not have both it will most likely generate CSG errors. To alleviate this one can cut his fabs into multiples pieces reducing the chances CSG act up! (Do not worry about the extra lines, they will get automatically cleaned up by the generator if the floor height and textures are the same.) Finally, angles smaller than 45 degree do not sit well with the generator and tend to mess things up.
-
 ![align](https://user-images.githubusercontent.com/5500931/178019969-7b0d92ac-63fd-43e2-83a8-634d191a9fce.png)
+
+EVEN when working on a 4x4 grid and placing the lines points properly on it, CSG errors can still happen, its really the combination of the grid AND proper line length, if you do not have both it will most likely generate CSG errors. To alleviate this one can cut his fabs into multiples pieces reducing the chances CSG act up! (Do not worry about the extra lines, they will get automatically cleaned up by the generator if the floor height and textures are the same.) Finally, angles smaller than 45 degree do not sit well with the generator and tend to mess things up.
 
 ![dividing](https://user-images.githubusercontent.com/5500931/178019981-0b178526-7531-44ea-8519-400a13469cab.png)
 

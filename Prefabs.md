@@ -300,6 +300,10 @@ Obsidian's CSG seems to explode violently if verts are in coordinates smaller th
 
 Multiples notes from Demiosis discoveries concerning CSG Issues: EVEN when working on a 4x4 grid and placing the lines points properly on it, CSG errors can still happen, its really the combination of the grid AND proper line length, if you do not have both it will most likely generate CSG errors. To alleviate this one can cut his fabs into multiples pieces reducing the chances CSG act up! (Do not worry about the extra lines, they will get automatically cleaned up by the generator if the floor height and textures are the same.) Finally, angles smaller than 45 degree do not sit well with the generator and tend to mess things up.
 
+![align](https://user-images.githubusercontent.com/5500931/178019969-7b0d92ac-63fd-43e2-83a8-634d191a9fce.png)
+
+![dividing](https://user-images.githubusercontent.com/5500931/178019981-0b178526-7531-44ea-8519-400a13469cab.png)
+
 ## Line Loop Not Convex but everything else seem's fine?
 Transfer the fab to a new wad file in GZDoom Builder. I personally never encounter any problem with this issue compared to peoples who worked in Slade. 
 

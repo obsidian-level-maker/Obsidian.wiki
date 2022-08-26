@@ -102,9 +102,9 @@ The following are special texture names Obsidian uses for dynamic texturing:
 * **_WALL** - Surfaces marked with this will use the wall skin of the room it's in.
 * **_FLOOR** - Surfaces marked with this will use the floor skin of the room it's in.
 * **_CEIL** - Surfaces marked with this will use the ceiling skin of the room it's in.
-* **_OUTER** - If your prefab connects to another room, _OUTER surfaces will be replaced with the wall skin of that room.
-* **_FLOOR2** - If your prefab connects to another room, _FLOOR2 surfaces will use the skin of that other room.
-* **_CEIL2** - Just like FLOOR2, surface will use the ceiling skin of the other room.
+* **_OUTER** - If your prefab connects to another room, _OUTER surfaces will be replaced with the wall skin of that room. (must be placed on the northern part of your prefab. Only useful with joiner/window/fence prefabs.)
+* **_FLOOR2** - If your prefab connects to another room, _FLOOR2 surfaces will use the skin of that other room. (must be placed on the northern part of your prefab. Only useful with joiner/window/fence prefabs.)
+* **_CEIL2** - Just like FLOOR2, surface will use the ceiling skin of the other room. (must be placed on the northern part of your prefab. Only useful with joiner/window/fence prefabs.)
 * **_LIQUID** - This surface will be changed to the liquid texture chosen for that room. If this room has no liquid, it will default to the default texture specified in themes.lua instead.
 
 A perfectly usable technique is to actually set ceiling textures to use _WALL instead, so it will receive the corresponding flat assigned to that skin. Seed prefabs connecting to outdoor areas especially would rather use _WALL and _OUTER for ceiling textures as opposed to the actual _CEIL due to the tendency for the outdoor sky ceiling to be copied into the seed's ceiling.
@@ -148,8 +148,8 @@ PREFABS.<name_of_prefab> =
   * **U** - used for terminating pieces. (closets, wall cages, wall secrets) Does not actually seem necessary.
 ### Fitting
 * **long** - mostly for edge fabs, specifies how long the fab is in raw Doom map units. This is largely unused because **seed_w** is considered a better measure.
-* **deep** - specifies the extra depth of this prefab in front of it. (the extra y-axis length, such as on seed prefabs where it must occupy the seed space + the walls opening on either side)
-* **over** - specifies extra depth of this fab behind it. (same tidbit as above, thus must joiners will have something like `deep=16` and `over=16` to ensure that the joiner fab meets up precisely with the walls of either room)
+* **deep** - specifies the extra depth of this prefab south of it. (the extra y-axis length, such as on seed prefabs where it must occupy the seed space + the walls opening on either side)
+* **over** - specifies extra depth of this fab north it. (same tidbit as above, thus must joiners will have something like `deep=16` and `over=16` to ensure that the joiner fab meets up precisely with the walls of either room)
 * **seed_w** - **required for seed prefabs and edge prefabs that occupy more than 1 seed** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Obsidian terms) this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Obsidian will use the x_fit field to determine how to stretch this prefab in that space.
 * **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y_fit field influences how the prefab is stretched across the specified amount of seeds.
 * **height** - specifies the minimum height of the room this object can spawn in.

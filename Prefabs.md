@@ -280,6 +280,23 @@ Note: 8102 spots that generate revenants may have their ranged attacks nullified
 
 Note: Bigger spots can be used by one or several smaller monsters than defined size but their position is going to be randomized within the spot
 
+### Lights
+
+* **14999** White 
+* **14998** Red 
+* **14997** Orange 
+* **14996** Yellow 
+* **14995** Blue 
+* **14994** Green 
+* **14993** Beige 
+* **14992** Purple 
+
+### Custom decorations
+
+* **27000** Hospital blood pack
+* **27001** Fire
+* **27002** Fire with debris
+
 ## Reserved Linedef Specials for Obsidian
 
 * **888** - this linedef will be used as a switch for quest generation in Obsidian e.g. this switch can open some other switched door in the level.

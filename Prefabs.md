@@ -126,6 +126,8 @@ PREFABS.<name_of_prefab> =
 }
 ```
 
+Hint: You can use an online LUA editor like this one: https://www.jdoodle.com/execute-lua-online/ To reduce the chances of code grammar errors.
+
 ## Fields
 ### File System
 * **file** - this field simply specifies which WAD is to be loaded. e.g. `file = "decor/box.wad"`

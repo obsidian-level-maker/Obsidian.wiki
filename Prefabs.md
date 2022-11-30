@@ -151,7 +151,7 @@ Hint: You can use an online LUA editor like this one: https://www.jdoodle.com/ex
 ### Fitting
 * **long** - mostly for edge fabs, specifies how long the fab is in raw Doom map units. This is largely unused because **seed_w** is considered a better measure.
 * **deep** - specifies the extra depth of this prefab south of it. (the extra y-axis length, such as on seed prefabs where it must occupy the seed space + the walls opening on either side)
-* **over** - specifies extra depth of this fab north it. (same tidbit as above, thus must joiners will have something like `deep=16` and `over=16` to ensure that the joiner fab meets up precisely with the walls of either room)
+* **over** - specifies extra depth of this fab north it. (same tidbit as above, thus most joiners will have something like `deep=16` and `over=16` to ensure that the joiner fab meets up precisely with the walls of either room)
 * **seed_w** - **required for seed prefabs and edge prefabs that occupy more than 1 seed** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Obsidian terms) this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Obsidian will use the x_fit field to determine how to stretch this prefab in that space.
 * **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y_fit field influences how the prefab is stretched across the specified amount of seeds.
 * **height** - specifies the minimum height of the room this object can spawn in.

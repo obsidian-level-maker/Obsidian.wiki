@@ -326,6 +326,8 @@ EVEN when working on a 4x4 grid and placing the lines points properly on it, CSG
 ## Line Loop Not Convex but everything else seem's fine?
 Transfer the fab to a new wad file in GZDoom Builder. I personally never encounter any problem with this issue compared to peoples who worked in Slade. 
 
+## Cage or picture fab with decoration in front of them do not generate? The prefab itself need to be 2 cells wide minimum along with seed_w = that must be at least 2 for it to generate!
+
 ## Error Reporting
 Obsidian will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. More detailed error reporting can be enabled from the File->Options menu.
 

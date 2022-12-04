@@ -329,6 +329,9 @@ Transfer the fab to a new wad file in GZDoom Builder. I personally never encount
 ## Cage or picture fab with decoration in front of them do not generate?
 The prefab itself need to be 2 cells wide minimum along with seed_w = that must be at least 2 for it to generate!
 
+## Prefabs with decoration in front of the wall generate weirdly in outdoors or have wrong light value?
+Make sure you have a raised bit of 12 under the decorative bits and at least _floor along with _nothing, plus the raised floor bit should have empty textures. (Refer to dem_pic_fake_windows.wad for more infos.)
+
 ## Error Reporting
 Obsidian will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. More detailed error reporting can be enabled from the File->Options menu.
 

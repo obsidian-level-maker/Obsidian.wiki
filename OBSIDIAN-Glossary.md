@@ -16,17 +16,17 @@ A place where two rooms are connected so the player can pass between them. Conne
 
 CSG stands for "Constructive Solid Geometry". For Obsidian it means the process of taking all the brushes which define the map (most of them are solid), and constructing the output map format from them, e.g. the Doom WAD file.
 
-## Engine/Port
+## Engine
 
-When John Carmack released the DOOM source code in December of 1997, many different people hacked away on it and produced their own version of the EXE, often with greatly expanded capabilities. Examples include BOOM, EDGE, Legacy and ZDoom.
-
-Hence the term "Engine" or "Source Port" usually refer to one of these enhanced versions of the game, but it can also mean the original EXE which the game came with when you bought it. That one is called "Vanilla" since nothing extra has been added to it.
-
-_(See also.... Limit Removing)_
+This refers to a family of games that use the same underlying engine, a "generational" moniker if you will. Obsidian is capable of producing maps for the following:
+- id Tech 0: Wolfenstein 3D and Super Noah's Ark 3D
+- id Tech 1: Doom, Heretic, and the like
+- id Tech 2: Quake/Quake II (not exposed to the end user in the current branch yet)
+- Build: Duke Nukem 3D (not exposed to the end user in the current branch yet)
 
 ## Entity
 
-This is another term from Quake, and means an object or thing in the map. Monsters, weapons, player starts, ammo, health, barrels, torches (etc etc) are all entities.
+This is another term borrowed from Quake, and means an object or thing in the map. Monsters, weapons, player starts, ammo, health, barrels, torches (etc etc) are all entities.
 
 ## GUI, EXE
 
@@ -38,7 +38,7 @@ _(See also.... CSG, Lua)_
 
 ## Limit Removing
 
-A "Limit Removing" engine is one which people have removed some limitations that the original game had. For example, the original DOOM.EXE will crash if there are more than 128 visplanes on the screen -- the dreaded [VPO (Visplane Overflow)](https://doomwiki.org/wiki/Visplane_overflow) error which was a real headache for mappers.
+A "Limit Removing" port is one in which people have removed some limitations that the original game had. For example, the original DOOM.EXE will crash if there are more than 128 visplanes on the screen -- the dreaded [VPO (Visplane Overflow)](https://doomwiki.org/wiki/Visplane_overflow) error which was a real headache for mappers.
 
 However source ports like BOOM have removed this limitation (and others), so there can be as many visplanes on the screen as necessary to draw the level.
 
@@ -69,6 +69,14 @@ This means a selection of certain things, especially monsters. Each room has its
 ## Park
 
 Parks are outdoor rooms which are designed to look and feel more naturalistic. They use materials like grass and rocks, and can include liquid pools and decorations such as trees.
+
+## Port
+
+When John Carmack released the DOOM source code in December of 1997, many different people hacked away on it and produced their own version of the EXE, often with greatly expanded capabilities. Examples include BOOM, EDGE, Legacy and ZDoom.
+
+Hence the term "Source Port" usually refers to one of these enhanced versions of the game, but it can also mean the original EXE which the game came with when you bought it. That one is called "Vanilla" since nothing extra has been added to it.
+
+_(See also.... Limit Removing)_
 
 ## Prefab
 

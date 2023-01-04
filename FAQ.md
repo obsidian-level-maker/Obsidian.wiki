@@ -14,6 +14,6 @@ We don't care.
 
 ### Is there a roadmap of features and a potential conclusion to Obsidian's development?
 
-There is a rough roadmap found in the Git projects page, but these are treated more as ideas to be evaluated and developed at any random time than a specific plan to follow. Sometimes, particularly great ideas may become an instant priority to develop without having ever been written in the roadmap.
+Although there are usually milestones and goals for each version, these are treated more as ideas to be evaluated and developed at any random time than a specific plan to follow. Sometimes, particularly great ideas may become an instant priority to develop without having ever been written in the roadmap.
 
 There is no conclusion to Obsidian. Hell is infinite.

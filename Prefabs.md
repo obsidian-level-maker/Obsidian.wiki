@@ -334,13 +334,3 @@ Make sure you have a raised bit of 12 under the decorative bits and at least _fl
 
 ## Error Reporting
 Obsidian will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. More detailed error reporting can be enabled from the File->Options menu.
-
-## Size Glossary
-Reported official maximum size a fab can be and still generate reliably.
-
-Point fabs:
-
-* Decor : 256 x 256
-* Cave point Decor : 96 x 96
-* Switch: 96 x 96
-* Teleporter: 104 x 104

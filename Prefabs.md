@@ -150,8 +150,11 @@ Hint: You can use an online LUA editor like this one: https://www.jdoodle.com/ex
   * **U** - used for terminating pieces. (closets, wall cages, wall secrets) Does not actually seem necessary.
 ### Fitting
 * **long** - mostly for edge fabs, specifies how long the fab is in raw Doom map units. This is largely unused because **seed_w** is considered a better measure.
-* **deep** - specifies the extra depth of this prefab south of it. (the extra y-axis length, such as on seed prefabs where it must occupy the seed space + the walls opening on either side)
-* **over** - specifies extra depth of this fab north it. (same tidbit as above, thus most joiners will have something like `deep=16` and `over=16` to ensure that the joiner fab meets up precisely with the walls of either room)
+* **deep** - specifies the extra depth of this prefab south of it. (the extra y-axis length, such as on seed prefabs where it must occupy the seed space + the walls opening on either side.)
+* **over** - specifies extra depth of this fab north of it. (same tidbit as above, but ONLY used on joiners prefabs, they usually have something like `deep=16` and `over=16` to ensure that the joiner fab meets up precisely with the walls of either rooms.)
+
+![Prefabs ecology](https://user-images.githubusercontent.com/5500931/213548819-313dcf06-63c5-457f-bffb-b26421e040d2.png)
+
 * **seed_w** - **required for seed prefabs and edge prefabs that occupy more than 1 seed** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Obsidian terms) this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Obsidian will use the x_fit field to determine how to stretch this prefab in that space.
 * **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y_fit field influences how the prefab is stretched across the specified amount of seeds.
 * **height** - specifies the minimum height of the room this object can spawn in.
@@ -160,12 +163,17 @@ Hint: You can use an online LUA editor like this one: https://www.jdoodle.com/ex
 * **bound_z2** - the upper bound (in z-axis) of this object's bounding box. 
 * **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
   * **stretch** - this allows your prefab to be rubberband-stretched from end to end, filling the space intended for it.
-  * **top** - for the z_fit option only, this means your prefab is placed from the floor and then the topmost vertices of your prefab will be pulled to the ceiling.
-  * **bottom** - for the z_fit option only, your prefab is placed at the ceiling with the bottom-most vertices pulled down to the floor.
+  * **top**  - for the y_fit option: your prefab will be placed from the northmost seed's top vertices and stretch down to the southmost vertices.
+  * - for the z_fit option: your prefab will be placed from the floor and then the topmost vertices will be pulled to the ceiling.
+             
+  * **bottom** - for the y_fit option: your prefab will be placed from the southmost seed's bottom vertices and stretch up to the northmost vertices.
+  * - for the z_fit option: your prefab will be placed at the ceiling with the bottom-most vertices pulled down to the floor.
+                
   * **frame** - your prefab is placed at the dead center. Think center-aligning text. The bounds of your prefab are then pulled to meet the floors/ceilings and so on. Think, uhh, Hellraiser.
 It is possible to define no [axis]_fit, forcing Obsidian to allow the fab only in the same exact spaces.
   * **{ r1,r2, ... }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. `{ 48,56 }`. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it. You can have define multiple ranges within the grouping. For example `{ 24,32 , 64,72 }` means the stretching happens between those pairs i.e. useful if you have a double door fab and want the doors themselves to stretch, but not the pillars in between and so on.
 * **delta** - this along with sector special 997 allow Obsidian to generates sectors under floor height 0. Otherwise the generator ignore everything under 0 floor height when building a prefab.
+
 ### Entities
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
 * **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are `"k_red"`, `"k_blue"`, `"k_yellow"`, `"k_ALL"`, `"sw_metal"`, `"barred"`. k_ALL means this door only opens when all three level keys/skulls are in your inventory. Barred means this door is to be locked by a switch in the same room while sw_metal is to be locked by a switch elsewhere.

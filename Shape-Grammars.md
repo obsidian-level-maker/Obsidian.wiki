@@ -13,7 +13,8 @@ Now imagine Obsidian carving out rooms in a similar manner.
 
 # How Obsidian Does It
 
-Obsidian's shape rules can be found in `games/<game_name>/shapes.lua`.
+Obsidian's shape rules can be found in `scripts/shapes.lua`.
+Some versions of the program may have it in `game/<game_name>/shapes.lua` instead.
 
 Each **rule** at minimum contains a probability and a structure. An example:
 ```LUA
